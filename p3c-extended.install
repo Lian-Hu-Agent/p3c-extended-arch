@@ -1,0 +1,33 @@
+post_install() {
+  cat <<'EOF'
+p3c-extended installed. One more step, as your desktop user:
+
+    p3c-extended-setup
+
+That copies the headset display/controller configs into ~/.config/monado and
+links the OpenXR tools into ~/.local/bin (Envision's Pimax pages look there).
+Log out and back in once so /usr/lib/environment.d/90-vr-pimax.conf is loaded.
+
+Then start Envision ("Envision (Pimax)" in the menu) and use its System
+profile, or run monado-service directly.
+
+NVIDIA users: stereo needs the nvkms patch from p3cExtended/patches/nvidia
+applied to the open kernel modules and the module rebuilt. See the README.
+The kernel non-desktop EDID quirk (patches/kernel) is optional.
+
+Envision writes ~/.config/openxr/1/active_runtime.json itself; other OpenXR
+apps need `p3c-extended-setup --runtime` once (Envision deletes it on stop).
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  cat <<'EOF'
+Headset configs in ~/.config/monado/pimax_p3c and the tool links in
+~/.local/bin were left in place; remove them by hand if you no longer need
+them.
+EOF
+}
