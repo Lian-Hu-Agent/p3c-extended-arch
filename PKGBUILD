@@ -118,14 +118,26 @@ prepare() {
   local -a id=(-c user.name='p3c-extended pkgbuild' -c user.email='pkgbuild@localhost')
   # Monado is a plain archive (the pinned commit is unreachable upstream), so
   # the series is applied to the working tree instead of committed with git am.
+  local -a mpatches=("$srcdir"/p3cExtended/patches/monado/*.patch)
+  if [ "${#mpatches[@]}" -eq 0 ] || [ ! -f "${mpatches[0]}" ]; then
+    echo "error: no Monado patches found under p3cExtended/patches/monado" >&2
+    return 1
+  fi
   (
     cd "$monado_src"
-    for p in "$srcdir"/p3cExtended/patches/monado/*.patch; do
+    for p in "${mpatches[@]}"; do
       git apply --whitespace=nowarn "$p" || {
         echo "error: failed to apply $(basename "$p")" >&2
         exit 1
       }
     done
+    # The series must actually change the driver; a silently empty loop would
+    # otherwise produce a stock Monado that looks fine until the first frame.
+    grep -q 'PIMAX_CANT_SCALE' \
+      src/xrt/drivers/pimax_p3c/src/device/hmd/views.rs || {
+      echo "error: the Monado patch series was not applied" >&2
+      exit 1
+    }
   ) || return 1
   git -C basalt "${id[@]}" am --committer-date-is-author-date \
     "$srcdir"/p3cExtended/patches/basalt/*.patch
@@ -163,6 +175,12 @@ build() {
     return 1
   }
   cmake --build build-monado
+
+  # Guard against a build that silently dropped the patch series.
+  grep -aq 'PIMAX_CANT_SCALE' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the p3cExtended patches' >&2
+    return 1
+  }
 
   # OpenXR clients from tools/xrgaze (the pimax-et-calibrate and Envision pages use them).
   mkdir -p build-tools
