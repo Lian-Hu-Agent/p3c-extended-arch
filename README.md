@@ -12,6 +12,10 @@ Envision `main`) and applies the `patches/` series from the same commit, so the
 result matches what `scripts/install.sh --system` produces, but managed by
 pacman.
 
+Monado is fetched as a GitLab archive (with a fixed sha256) rather than with a
+git source: the pinned commit is still served by hash but is no longer on any
+branch, and `makepkg`'s mirror clone only fetches refs.
+
 ## Build and install
 
 ```bash

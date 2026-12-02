@@ -90,8 +90,10 @@ _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 
 source=(
   "p3cExtended::git+https://github.com/DByte308/p3cExtended.git#commit=${_p3c_commit}"
-  # The pinned Monado commit is not reachable from any current branch anymore
-  # (the branch was force-pushed upstream), so it is pinned as a GitLab archive.
+  # The pinned Monado commit is no longer an ancestor of any branch (the branch
+  # was rewritten upstream). GitLab still serves it by hash and as an archive,
+  # but makepkg's mirror clone only fetches refs, so #commit= cannot check it
+  # out; pin the archive instead.
   "monado-${_monado_commit}.tar.gz::https://gitlab.freedesktop.org/ultradev/monado/-/archive/${_monado_commit}/monado-${_monado_commit:0:8}.tar.gz"
   "basalt::git+https://gitlab.freedesktop.org/ultradev/basalt.git#commit=${_basalt_commit}"
   "envision::git+https://gitlab.com/gabmus/envision.git#commit=${_envision_commit}"
