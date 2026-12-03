@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=3
+pkgrel=4
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together with the patch
 # series they were generated against.
-_p3c_commit=8ce95617abe4bdd191f35313e28b2f69fa254a83
+_p3c_commit=ed161e6572d901165fe6c1ae78ffea63fa0cdda6
 _monado_commit=ae0895d415e3355087729146770bf78322db0e33
 _basalt_commit=456836260ab019a1f67c4ec0d0eeb664c957d40f
 _envision_commit=7575ca31666c194289d4a3a62291be4450e51d66
@@ -188,6 +188,10 @@ build() {
   }
   grep -aq 'CONSTELLATION_DEAD_RECKON_DAMP_S' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the 0109 damped dead-reckon patch' >&2
+    return 1
+  }
+  grep -aq 'CONSTELLATION_TRACKED_GRACE_S' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the 0110 tracked-grace patch' >&2
     return 1
   }
   grep -aq 'CONSTELLATION_JUMP_CONFIRM_CM' build-monado/src/xrt/targets/service/monado-service || {
