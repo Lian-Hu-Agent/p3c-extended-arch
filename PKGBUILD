@@ -18,7 +18,7 @@
 # building needs network access in addition to the sources below.
 
 pkgname=p3c-extended
-pkgver=2026.12.02
+pkgver=2026.12.03
 pkgrel=1
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
@@ -82,14 +82,14 @@ install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together with the patch
 # series they were generated against.
-_p3c_commit=fb156c01b9f7c9aaff7425bfd6add0103577140e
+_p3c_commit=434aed8511b7d65b68da185fbd0ecefd47ceec84
 _monado_commit=ae0895d415e3355087729146770bf78322db0e33
 _basalt_commit=456836260ab019a1f67c4ec0d0eeb664c957d40f
 _envision_commit=7575ca31666c194289d4a3a62291be4450e51d66
 _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 
 source=(
-  "p3cExtended::git+https://github.com/DByte308/p3cExtended.git#commit=${_p3c_commit}"
+  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended.git#commit=${_p3c_commit}"
   # The pinned Monado commit is no longer an ancestor of any branch (the branch
   # was rewritten upstream). GitLab still serves it by hash and as an archive,
   # but makepkg's mirror clone only fetches refs, so #commit= cannot check it
@@ -125,6 +125,11 @@ prepare() {
   fi
   (
     cd "$monado_src"
+    # The archive has no .git; without a repository root here `git apply` can
+    # resolve paths against an enclosing repository instead of this tree.
+    git init -q
+    git -c user.name='p3c-extended pkgbuild' -c user.email='pkgbuild@localhost' \
+      commit -q --allow-empty -m 'import'
     for p in "${mpatches[@]}"; do
       git apply --whitespace=nowarn "$p" || {
         echo "error: failed to apply $(basename "$p")" >&2
@@ -133,8 +138,8 @@ prepare() {
     done
     # The series must actually change the driver; a silently empty loop would
     # otherwise produce a stock Monado that looks fine until the first frame.
-    grep -q 'PIMAX_CANT_SCALE' \
-      src/xrt/drivers/pimax_p3c/src/device/hmd/views.rs || {
+    grep -q 'PIMAX_ANCHOR' \
+      src/xrt/drivers/pimax_p3c/src/device/anchor.rs || {
       echo "error: the Monado patch series was not applied" >&2
       exit 1
     }
@@ -177,7 +182,7 @@ build() {
   cmake --build build-monado
 
   # Guard against a build that silently dropped the patch series.
-  grep -aq 'PIMAX_CANT_SCALE' build-monado/src/xrt/targets/service/monado-service || {
+  grep -aq 'PIMAX_ANCHOR' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the p3cExtended patches' >&2
     return 1
   }
@@ -197,6 +202,9 @@ build() {
     --prefix=/opt/envision-pimax \
     --buildtype=release
   meson compile -C build-envision
+
+  # Room map / relocalization helper (pure Rust, no OpenCV).
+  cargo build --release --locked --manifest-path p3cExtended/roommap/Cargo.toml
 }
 
 package() {
@@ -210,6 +218,7 @@ package() {
   cp -a build-monado/steamvr-monado/. "$pkgdir/usr/share/steamvr-monado/"
 
   install -Dm755 build-tools/* "$pkgdir/usr/bin/"
+  install -Dm755 p3cExtended/roommap/target/release/p3c-roommap "$pkgdir/usr/bin/p3c-roommap"
 
   # Eye-tracking calibration helper: it defaults to ~/.local, which is wrong for
   # a system install.

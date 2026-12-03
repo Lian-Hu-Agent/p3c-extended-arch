@@ -1,4 +1,11 @@
-# p3c-extended (Arch PKGBUILD)
+# p3c-extended (Arch PKGBUILD) — room map branch
+
+> **This branch (`roommap`) adds the room map / relocalization work.** It builds
+> [Lian-Hu-Agent/p3cExtended](https://github.com/Lian-Hu-Agent/p3cExtended) at
+> `434aed8` (branch `roommap`), which includes `p3c-roommap`, the Monado
+> `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
+> Build it with `makepkg -si`; the resulting package installs
+> `/usr/bin/p3c-roommap` next to the usual stack.
 
 [Arch Linux](https://archlinux.org) packaging for
 [p3cExtended](https://github.com/DByte308/p3cExtended): the Pimax Crystal
@@ -19,10 +26,8 @@ branch, and `makepkg`'s mirror clone only fetches refs.
 ## Build and install
 
 ```bash
-git clone https://github.com/DByte308/p3cExtended.git
-cd p3cExtended
-mkdir -p packaging/arch && cp /path/to/PKGBUILD /path/to/p3c-extended.install packaging/arch/
-cd packaging/arch
+git clone -b roommap https://github.com/Lian-Hu-Agent/p3c-extended-arch.git
+cd p3c-extended-arch
 makepkg -si
 ```
 
