@@ -89,7 +89,7 @@ _envision_commit=7575ca31666c194289d4a3a62291be4450e51d66
 _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 
 source=(
-  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended.git#commit=${_p3c_commit}"
+  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-roommap.git#commit=${_p3c_commit}"
   # The pinned Monado commit is no longer an ancestor of any branch (the branch
   # was rewritten upstream). GitLab still serves it by hash and as an archive,
   # but makepkg's mirror clone only fetches refs, so #commit= cannot check it
