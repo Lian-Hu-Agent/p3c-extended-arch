@@ -6,6 +6,7 @@
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
+> Usage guide (Chinese): [docs/ROOM-MAP.zh-CN.md](https://github.com/Lian-Hu-Agent/p3cExtended/blob/roommap/docs/ROOM-MAP.zh-CN.md).
 
 [Arch Linux](https://archlinux.org) packaging for
 [p3cExtended](https://github.com/DByte308/p3cExtended): the Pimax Crystal

@@ -82,7 +82,7 @@ install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together with the patch
 # series they were generated against.
-_p3c_commit=434aed8511b7d65b68da185fbd0ecefd47ceec84
+_p3c_commit=c16da0ac4a533e975efdde7e9cd7d228e7097c49
 _monado_commit=ae0895d415e3355087729146770bf78322db0e33
 _basalt_commit=456836260ab019a1f67c4ec0d0eeb664c957d40f
 _envision_commit=7575ca31666c194289d4a3a62291be4450e51d66
