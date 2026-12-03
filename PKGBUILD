@@ -2,8 +2,8 @@
 #
 # p3cExtended: Pimax Crystal (P3C) on Linux.
 #
-# This package builds the pinned upstream revisions from sources.lock with the
-# p3cExtended patch series applied, and installs a system-wide setup:
+# This package builds the pinned branches of the p3cExtended GitLab forks (the
+# patch series is merged into those branches), and installs a system-wide setup:
 #
 #   /usr/bin, /usr/lib        Monado (pimax_p3c Rust driver), Basalt SLAM, xr* tools
 #   /opt/envision-pimax       Envision with the Pimax pages
@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=6
+pkgrel=7
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -80,79 +80,36 @@ conflicts=('monado' 'monado-git' 'basalt-monado-git')
 options=('!lto')
 install=p3c-extended.install
 
-# Pins from p3cExtended/sources.lock. Bump all five together with the patch
-# series they were generated against.
-_p3c_commit=eff7279bebf9d0e5c8c445611035ee91286ad39e
-_monado_commit=ae0895d415e3355087729146770bf78322db0e33
-_basalt_commit=456836260ab019a1f67c4ec0d0eeb664c957d40f
-_envision_commit=7575ca31666c194289d4a3a62291be4450e51d66
+# Pins from p3cExtended/sources.lock. Bump all five together.
+_p3c_commit=85790485943565be21e325c562f865a9a32de7ea
+_monado_commit=fbf72deb1157f3b5056ffed8c550749b35bd4949
+_basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
+_envision_commit=d1dce8a567c93c661cb6c643f218c3d5aad57d08
 _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
+_monado_url=https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git
+_basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
+_envision_url=https://gitlab.com/DByte308/envision-p-3-c-extended.git
 
 source=(
   "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-roommap.git#commit=${_p3c_commit}"
-  # The pinned Monado commit is no longer an ancestor of any branch (the branch
-  # was rewritten upstream). GitLab still serves it by hash and as an archive,
-  # but makepkg's mirror clone only fetches refs, so #commit= cannot check it
-  # out; pin the archive instead.
-  "monado-${_monado_commit}.tar.gz::https://gitlab.freedesktop.org/ultradev/monado/-/archive/${_monado_commit}/monado-${_monado_commit:0:8}.tar.gz"
-  "basalt::git+https://gitlab.freedesktop.org/ultradev/basalt.git#commit=${_basalt_commit}"
-  "envision::git+https://gitlab.com/gabmus/envision.git#commit=${_envision_commit}"
+  "monado::git+${_monado_url}#commit=${_monado_commit}"
+  "basalt::git+${_basalt_url}#commit=${_basalt_commit}"
+  "envision::git+${_envision_url}#commit=${_envision_commit}"
   "pimax-configs::git+https://gitlab.com/notfranko/pimax-configs.git#commit=${_configs_commit}"
 )
-sha256sums=('SKIP' '4868de8be8979aceae14683929989f5ea960b939617709202047a3bccce24846' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 prepare() {
   cd "$srcdir"
-  local monado_src="$srcdir/monado-${_monado_commit}"
-
-  # The Monado source is a plain archive and its patches are not tracked by git,
-  # so re-extract it: a rerun after a failed build would otherwise apply the
-  # series on top of an already patched tree.
-  rm -rf "$monado_src"
-  tar -xf "$SRCDEST/monado-${_monado_commit}.tar.gz" -C "$srcdir"
 
   # Basalt vendors Eigen, Sophus and friends as submodules; nothing else here has any.
   git -C basalt submodule sync --quiet --recursive
   git -C basalt submodule update --quiet --init --recursive
-
-  local -a id=(-c user.name='p3c-extended pkgbuild' -c user.email='pkgbuild@localhost')
-  # Monado is a plain archive (the pinned commit is unreachable upstream), so
-  # the series is applied to the working tree instead of committed with git am.
-  local -a mpatches=("$srcdir"/p3cExtended/patches/monado/*.patch)
-  if [ "${#mpatches[@]}" -eq 0 ] || [ ! -f "${mpatches[0]}" ]; then
-    echo "error: no Monado patches found under p3cExtended/patches/monado" >&2
-    return 1
-  fi
-  (
-    cd "$monado_src"
-    # The archive has no .git; without a repository root here `git apply` can
-    # resolve paths against an enclosing repository instead of this tree.
-    git init -q
-    git -c user.name='p3c-extended pkgbuild' -c user.email='pkgbuild@localhost' \
-      commit -q --allow-empty -m 'import'
-    for p in "${mpatches[@]}"; do
-      git apply --whitespace=nowarn "$p" || {
-        echo "error: failed to apply $(basename "$p")" >&2
-        exit 1
-      }
-    done
-    # The series must actually change the driver; a silently empty loop would
-    # otherwise produce a stock Monado that looks fine until the first frame.
-    grep -q 'PIMAX_ANCHOR' \
-      src/xrt/drivers/pimax_p3c/src/device/anchor.rs || {
-      echo "error: the Monado patch series was not applied" >&2
-      exit 1
-    }
-  ) || return 1
-  git -C basalt "${id[@]}" am --committer-date-is-author-date \
-    "$srcdir"/p3cExtended/patches/basalt/*.patch
-  git -C envision "${id[@]}" am --committer-date-is-author-date \
-    "$srcdir"/p3cExtended/patches/envision/*.patch
 }
 
 build() {
   cd "$srcdir"
-  local monado_src="$srcdir/monado-${_monado_commit}"
+  local monado_src="$srcdir/monado"
 
   # bindgen (the driver's monado-sys crate) needs the clang resource headers.
   export BINDGEN_EXTRA_CLANG_ARGS="-I$(clang -print-resource-dir)/include"
@@ -302,7 +259,7 @@ EOF
     "$pkgdir/usr/share/wireplumber/wireplumber.conf.d/51-pimax-crystal-audio.conf"
 
   # Licences of the bundled components.
-  install -Dm644 "monado-${_monado_commit}/LICENSE" \
+  install -Dm644 monado/LICENSE \
     "$pkgdir/usr/share/licenses/p3c-extended/LICENSE.monado"
   install -Dm644 basalt/LICENSE \
     "$pkgdir/usr/share/licenses/p3c-extended/LICENSE.basalt"
