@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=1
+pkgrel=2
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together with the patch
 # series they were generated against.
-_p3c_commit=275154f54cc999e95aa95a7ade152600f23484bc
+_p3c_commit=8e80b20d2d11d9479c89dc8b6e6d41752cb0ca5a
 _monado_commit=ae0895d415e3355087729146770bf78322db0e33
 _basalt_commit=456836260ab019a1f67c4ec0d0eeb664c957d40f
 _envision_commit=7575ca31666c194289d4a3a62291be4450e51d66
@@ -184,6 +184,10 @@ build() {
   # Guard against a build that silently dropped the patch series.
   grep -aq 'PIMAX_ANCHOR' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the p3cExtended patches' >&2
+    return 1
+  }
+  grep -aq 'CONSTELLATION_JUMP_CONFIRM_CM' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the 0108 jump-confirmation patch' >&2
     return 1
   }
 
