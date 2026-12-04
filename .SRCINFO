@@ -1,7 +1,7 @@
 pkgbase = p3c-extended
 	pkgdesc = Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision
 	pkgver = 2026.12.03
-	pkgrel = 18
+	pkgrel = 19
 	url = https://github.com/DByte308/p3cExtended
 	install = p3c-extended.install
 	arch = x86_64

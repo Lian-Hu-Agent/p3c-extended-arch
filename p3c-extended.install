@@ -2,7 +2,7 @@ _set_monado_caps() {
   # Monado raises SCHED_FIFO on its compositor and tracking threads; without
   # CAP_SYS_NICE it logs "Could not raise priority" and misses frame deadlines.
   if [ -x /usr/bin/monado-service ]; then
-    if ! setcap cap_sys_nice+ep /usr/bin/monado-service 2>/dev/null; then
+    if ! setcap cap_sys_nice+eip /usr/bin/monado-service 2>/dev/null; then
       echo "warning: could not give /usr/bin/monado-service CAP_SYS_NICE (install libcap)" >&2
     fi
   fi
