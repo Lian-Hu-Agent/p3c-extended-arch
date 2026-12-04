@@ -8,8 +8,16 @@ _set_monado_caps() {
   fi
 }
 
+_refresh_icons() {
+  # New icon files only show up in the menu after the theme cache is refreshed.
+  if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -q -t /usr/share/icons/hicolor 2>/dev/null || true
+  fi
+}
+
 post_install() {
   _set_monado_caps
+  _refresh_icons
   cat <<'EOF'
 p3c-extended installed. Device permissions are already in place: the udev rules
 in /usr/lib/udev/rules.d/70-pimax-evo.rules are applied by pacman's udev hook,

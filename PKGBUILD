@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=24
+pkgrel=25
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -237,7 +237,16 @@ Exec=/usr/bin/envision-pimax %U
 Icon=org.gabmus.envision.Devel
 Terminal=false
 Categories=Settings;HardwareSettings;X-GNOME-Settings-Panel;
+StartupWMClass=org.gabmus.envision.Devel
 EOF
+  # Envision installs its icons under /opt, which is not an icon-theme search path, so the launcher
+  # entry resolved to a generic icon. Link them into hicolor, where the name is looked up.
+  install -d "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
+             "$pkgdir/usr/share/icons/hicolor/symbolic/apps"
+  ln -sf /opt/envision-pimax/share/icons/hicolor/scalable/apps/org.gabmus.envision.Devel.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.gabmus.envision.Devel.svg"
+  ln -sf /opt/envision-pimax/share/icons/hicolor/symbolic/apps/org.gabmus.envision.Devel-symbolic.svg \
+    "$pkgdir/usr/share/icons/hicolor/symbolic/apps/org.gabmus.envision.Devel-symbolic.svg"
 
   # Headset configs: Monado only reads ~/.config/monado, so they are shipped as
   # data and copied by p3c-extended-setup.
