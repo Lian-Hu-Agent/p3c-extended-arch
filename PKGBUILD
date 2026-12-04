@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=8
+pkgrel=9
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -81,10 +81,10 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=c65a88fd1224aa7733e4f1727633b21d84fbaf4a
-_monado_commit=fbf72deb1157f3b5056ffed8c550749b35bd4949
+_p3c_commit=2fe9b60069694c13ad857996a76110020331d4db
+_monado_commit=ec5e2da8ddcefa116063e17410636eec55751b22
 _basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
-_envision_commit=d1dce8a567c93c661cb6c643f218c3d5aad57d08
+_envision_commit=8f06394fab86f2ddb6eb1a3626b7bafa23639291
 _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 _monado_url=https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git
 _basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
