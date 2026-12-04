@@ -1,7 +1,7 @@
 pkgbase = p3c-extended
 	pkgdesc = Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision
 	pkgver = 2026.12.03
-	pkgrel = 16
+	pkgrel = 17
 	url = https://github.com/DByte308/p3cExtended
 	install = p3c-extended.install
 	arch = x86_64
@@ -51,6 +51,7 @@ pkgbase = p3c-extended
 	depends = libadwaita
 	depends = vte4
 	depends = openssl
+	depends = libcap
 	optdepends = wireplumber: Pimax Crystal audio profile rule
 	optdepends = steamvr: SteamVR driver (installed under /usr/share/steamvr-monado)
 	provides = monado

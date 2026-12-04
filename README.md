@@ -73,7 +73,7 @@ p3c-extended-setup --runtime
 | `/usr/share/steamvr-monado` | SteamVR driver |
 | `/opt/envision-pimax`, `/usr/bin/envision-pimax` | Envision with the Pimax pages |
 | `/usr/share/p3c-extended` | headset configs copied by `p3c-extended-setup` |
-| `/usr/lib/udev/rules.d/99-pimax-evo.rules`, `99-tobii-eyechip.rules` | USB/HID permissions |
+| `/usr/lib/udev/rules.d/70-pimax-evo.rules` | USB/HID permissions (applied by pacman's udev hook) |
 | `/usr/share/wireplumber/wireplumber.conf.d/51-pimax-crystal-audio.conf` | Pimax audio profile |
 | `/usr/lib/environment.d/90-vr-pimax.conf` | Monado/Basalt/OpenXR environment |
 

@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=16
+pkgrel=17
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -56,6 +56,7 @@ depends=(
   'libadwaita'
   'vte4'
   'openssl'
+  'libcap'
 )
 makedepends=(
   'git'
@@ -263,11 +264,19 @@ PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1
 OXR_PARALLEL_VIEWS=1
 EOF
 
-  # Device permissions and audio.
-  install -Dm644 p3cExtended/config/99-pimax-evo.rules \
-    "$pkgdir/usr/lib/udev/rules.d/99-pimax-evo.rules"
-  install -Dm644 p3cExtended/config/99-tobii-eyechip.rules \
-    "$pkgdir/usr/lib/udev/rules.d/99-tobii-eyechip.rules"
+  # Device permissions. Written here rather than copied from p3cExtended/config:
+  # those rules only set TAG+="uaccess", and a file sorting after 73-seat-late.rules
+  # never gets the uaccess builtin queued for that tag, so no ACL was ever applied.
+  # Queue the builtin explicitly and keep the file numbered before 73 as well.
+  write_file 644 "$pkgdir/usr/lib/udev/rules.d/70-pimax-evo.rules" <<'EOF'
+# Pimax Crystal (34a4) and the Tobii eye chip inside it (2104): non-root USB/HID access.
+# TAG+="uaccess" is not enough at this number: 73-seat-late.rules only queues the
+# uaccess builtin for tags already present when it runs, so queue it here as well.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="34a4", MODE="0660", TAG+="uaccess", RUN{builtin}+="uaccess"
+SUBSYSTEM=="usb",    ATTRS{idVendor}=="34a4", MODE="0660", TAG+="uaccess", RUN{builtin}+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2104", MODE="0660", TAG+="uaccess", RUN{builtin}+="uaccess"
+SUBSYSTEM=="usb",    ATTRS{idVendor}=="2104", MODE="0660", TAG+="uaccess", RUN{builtin}+="uaccess"
+EOF
   install -Dm644 p3cExtended/config/51-pimax-crystal-audio.conf \
     "$pkgdir/usr/share/wireplumber/wireplumber.conf.d/51-pimax-crystal-audio.conf"
 

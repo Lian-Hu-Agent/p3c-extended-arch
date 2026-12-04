@@ -1,12 +1,31 @@
+_set_monado_caps() {
+  # Monado raises SCHED_FIFO on its compositor and tracking threads; without
+  # CAP_SYS_NICE it logs "Could not raise priority" and misses frame deadlines.
+  if [ -x /usr/bin/monado-service ]; then
+    if ! setcap cap_sys_nice+ep /usr/bin/monado-service 2>/dev/null; then
+      echo "warning: could not give /usr/bin/monado-service CAP_SYS_NICE (install libcap)" >&2
+    fi
+  fi
+}
+
 post_install() {
+  _set_monado_caps
   cat <<'EOF'
-p3c-extended installed. One more step, as your desktop user:
+p3c-extended installed. Device permissions are already in place: the udev rules
+in /usr/lib/udev/rules.d/70-pimax-evo.rules are applied by pacman's udev hook,
+so the headset HID interfaces and the Tobii eye chip are usable by the user
+sitting at the machine without a group change or a re-plug.
+
+One more step, as your desktop user:
 
     p3c-extended-setup
 
 That copies the headset display/controller configs into ~/.config/monado and
 links the OpenXR tools into ~/.local/bin (Envision's Pimax pages look there).
 Log out and back in once so /usr/lib/environment.d/90-vr-pimax.conf is loaded.
+
+If you added your own rules for this headset under /etc/udev/rules.d, they are
+no longer needed; remove them or they will keep overriding the packaged ones.
 
 Then start Envision ("Envision (Pimax)" in the menu) and use its System
 profile, or run monado-service directly.
