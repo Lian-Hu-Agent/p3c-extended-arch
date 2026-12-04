@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=9
+pkgrel=10
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -81,7 +81,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=2fe9b60069694c13ad857996a76110020331d4db
+_p3c_commit=ff1f3044a6f9ccad5bf4f298e9122d06020b2639
 _monado_commit=ec5e2da8ddcefa116063e17410636eec55751b22
 _basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
 _envision_commit=8f06394fab86f2ddb6eb1a3626b7bafa23639291
@@ -105,6 +105,19 @@ prepare() {
   # Basalt vendors Eigen, Sophus and friends as submodules; nothing else here has any.
   git -C basalt submodule sync --quiet --recursive
   git -C basalt submodule update --quiet --init --recursive
+
+  # Downstream fixes live in p3cExtended/patches/local and are applied on top of the pinned forks. An empty
+  # glob is fine (the literal pattern does not exist); a patch that fails to apply must abort the build.
+  local -a lpatches=("$srcdir"/p3cExtended/patches/local/monado/*.patch)
+  if [ -e "${lpatches[0]}" ]; then
+    local p
+    for p in "${lpatches[@]}"; do
+      git -C monado apply --whitespace=nowarn "$p" || {
+        echo "error: failed to apply local patch $(basename "$p")" >&2
+        return 1
+      }
+    done
+  fi
 }
 
 build() {
