@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=45
+pkgrel=46
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=55040e13855f980ab26aca9d2c5298e55ed9a691
+_p3c_commit=653781a99dc51bdfa229974227078ad650724b1d
 _monado_commit=646158779e4708332a5a206beeabe16f0954c07e
 _basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
 _envision_commit=7a328bca987f93a735b9939d24e55df93caa6d1c
@@ -114,6 +114,18 @@ prepare() {
     local p
     for p in "${lpatches[@]}"; do
       git -C monado apply --whitespace=nowarn "$p" || {
+        echo "error: failed to apply local patch $(basename "$p")" >&2
+        return 1
+      }
+    done
+  fi
+
+  # Same idea for Envision, which is where the GUI's own option editors live.
+  local -a epatches=("$srcdir"/p3cExtended/patches/local/envision/*.patch)
+  if [ -e "${epatches[0]}" ]; then
+    local p
+    for p in "${epatches[@]}"; do
+      git -C envision apply --whitespace=nowarn "$p" || {
         echo "error: failed to apply local patch $(basename "$p")" >&2
         return 1
       }
