@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=76
+pkgrel=77
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=3901b6d12d646a12c521e8e4115181dd857fdc14
+_p3c_commit=2b194c5f5c6c79e56849e39d61a05a237de259a5
 _monado_commit=646158779e4708332a5a206beeabe16f0954c07e
 _basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
 _envision_commit=7a328bca987f93a735b9939d24e55df93caa6d1c
@@ -92,7 +92,7 @@ _basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
 _envision_url=https://gitlab.com/DByte308/envision-p-3-c-extended.git
 
 source=(
-  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-roommap.git#commit=${_p3c_commit}"
+  "p3cExtended::git+file:///home/fcrubv-isolate/.openclaw/workspace/p3cExtended#commit=${_p3c_commit}"
   "monado::git+${_monado_url}#commit=${_monado_commit}"
   "basalt::git+${_basalt_url}#commit=${_basalt_commit}"
   "envision::git+${_envision_url}#commit=${_envision_commit}"
