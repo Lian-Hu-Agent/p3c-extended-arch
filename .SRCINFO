@@ -1,7 +1,7 @@
 pkgbase = p3c-extended
 	pkgdesc = Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision
 	pkgver = 2026.12.03
-	pkgrel = 99
+	pkgrel = 100
 	url = https://github.com/DByte308/p3cExtended
 	install = p3c-extended.install
 	arch = x86_64
@@ -63,7 +63,7 @@ pkgbase = p3c-extended
 	source = p3cExtended::git+file:///home/fcrubv-isolate/.openclaw/workspace/p3cExtended#commit=8c5a2baab7cd22e52c2e9183ff68183d61d6f6db
 	source = monado::git+https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git#commit=646158779e4708332a5a206beeabe16f0954c07e
 	source = basalt::git+https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git#commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
-	source = envision::git+https://gitlab.com/DByte308/envision-p-3-c-extended.git#commit=301863168beec4525390a5a21793580302d3bf07
+	source = envision::git+https://gitlab.com/DByte308/envision-p-3-c-extended.git#commit=ef2b2448407d635c8e9dd598da0b25a6b7880772
 	source = pimax-configs::git+https://gitlab.com/notfranko/pimax-configs.git#commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 	sha256sums = SKIP
 	sha256sums = SKIP
