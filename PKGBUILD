@@ -92,7 +92,7 @@ _basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
 _envision_url=file:///home/fcrubv-isolate/build/p3c-arch/src/envision
 
 source=(
-  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-roommap.git#commit=${_p3c_commit}"
+  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-FL.git#commit=${_p3c_commit}"
   "monado::git+${_monado_url}#commit=${_monado_commit}"
   "basalt::git+${_basalt_url}#commit=${_basalt_commit}"
   "envision::git+${_envision_url}#commit=${_envision_commit}"
