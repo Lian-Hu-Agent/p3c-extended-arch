@@ -87,7 +87,7 @@ _monado_commit=646158779e4708332a5a206beeabe16f0954c07e
 _basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
 _envision_commit=17f6b7d95fd26d1e22aca6fe24d43d2b6858c213
 _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
-_monado_url=https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git
+_monado_url=file:///home/fcrubv-isolate/build/p3c-arch/src/monado
 _basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
 _envision_url=file:///home/fcrubv-isolate/build/p3c-arch/src/envision
 
