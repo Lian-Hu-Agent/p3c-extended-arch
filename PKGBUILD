@@ -82,17 +82,17 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=9a03a7af9efe6e053dfb841705d3a51cb66c25a9
+_p3c_commit=cdde94e78a33e432cff922c8be9dea6f4730ec1f
 _monado_commit=646158779e4708332a5a206beeabe16f0954c07e
 _basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
-_envision_commit=cf7d80cf46b09e3b24c5bdf8225cdd40cf91e29a
+_envision_commit=17f6b7d95fd26d1e22aca6fe24d43d2b6858c213
 _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 _monado_url=https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git
 _basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
 _envision_url=file:///home/fcrubv-isolate/build/p3c-arch/src/envision
 
 source=(
-  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-roommap.git#commit=${_p3c_commit}"
+  "p3cExtended::git+file:///home/fcrubv-isolate/.openclaw/workspace/p3cExtended#commit=${_p3c_commit}"
   "monado::git+${_monado_url}#commit=${_monado_commit}"
   "basalt::git+${_basalt_url}#commit=${_basalt_commit}"
   "envision::git+${_envision_url}#commit=${_envision_commit}"
