@@ -2,7 +2,7 @@
 
 > **This branch (`roommap`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-roommap](https://github.com/Lian-Hu-Agent/p3cExtended-roommap) at
-> `cdde94e` (branch `main`, local reconcile), which includes `p3c-roommap`, the Monado
+> `7701c38` (branch `main`, local reconcile), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
