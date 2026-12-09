@@ -2,7 +2,7 @@
 
 > **This branch (`roommap`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-roommap](https://github.com/Lian-Hu-Agent/p3cExtended-roommap) at
-> `434aed8` (branch `roommap`), which includes `p3c-roommap`, the Monado
+> `9a03a7a` (branch `main`), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -14,15 +14,14 @@
 driver, Basalt SLAM, the OpenXR test/calibration tools and Envision with the
 Pimax pages.
 
-The PKGBUILD builds the exact revisions pinned in the upstream
-`sources.lock` (Monado `pimax-p3c-monado-rust`, Basalt `pose-covariance`,
-Envision `main`) and applies the `patches/` series from the same commit, so the
-result matches what `scripts/install.sh --system` produces, but managed by
-pacman.
+The PKGBUILD records exact component revisions and applies the `patches/`
+series from the pinned p3cExtended revision, so the result matches what
+`scripts/install.sh --system` produces, but managed by pacman.
 
-Monado is fetched as a GitLab archive (with a fixed sha256) rather than with a
-git source: the pinned commit is still served by hash but is no longer on any
-branch, and `makepkg`'s mirror clone only fetches refs.
+All source revisions are pinned by full commit. `makepkg` only fetches
+advertised refs, so if a pin has disappeared from its remote, use a local
+mirror containing that exact commit rather than moving the pin. The Envision
+source path is machine-specific and must be adjusted for other build hosts.
 
 ## Build and install
 
@@ -70,12 +69,17 @@ p3c-extended-setup --runtime
 | `/usr/bin/monado-service`, `/usr/lib/libopenxr_monado.so`, `/usr/lib/libmonado.so` | Monado runtime (system install, so Envision's System profile works) |
 | `/usr/lib/libbasalt.so` | Basalt VIO (`VIT_SYSTEM_LIBRARY_PATH`) |
 | `/usr/bin/xr*`, `pimax-gaze`, `pimax-et-calibrate` | OpenXR tools, live gaze, eye-tracking calibration |
+| `/usr/bin/p3c-capture-ab`, `/usr/bin/p3c-tracking-metrics` | Controller on/off capture and final-pose log analysis |
 | `/usr/share/steamvr-monado` | SteamVR driver |
 | `/opt/envision-pimax`, `/usr/bin/envision-pimax` | Envision with the Pimax pages |
 | `/usr/share/p3c-extended` | headset configs copied by `p3c-extended-setup` |
 | `/usr/lib/udev/rules.d/70-pimax-evo.rules` | USB/HID permissions (applied by pacman's udev hook) |
 | `/usr/share/wireplumber/wireplumber.conf.d/51-pimax-crystal-audio.conf` | Pimax audio profile |
 | `/usr/lib/environment.d/90-vr-pimax.conf` | Monado/Basalt/OpenXR environment |
+
+The shared-P3P cache and slow-path profiler are opt-in through
+`CONSTELLATION_P3P_CACHE=1` and `CONSTELLATION_SLOW_PROFILE=1`. The offline
+replay executable is built for verification but is not installed.
 
 ## Notes
 

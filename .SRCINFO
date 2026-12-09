@@ -60,7 +60,7 @@ pkgbase = p3c-extended
 	conflicts = monado-git
 	conflicts = basalt-monado-git
 	options = !lto
-	source = p3cExtended::git+file:///home/fcrubv-isolate/.openclaw/workspace/p3cExtended#commit=4d7287c0b32daf5f8f9543ab7051c4c4c1bf9db5
+	source = p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-roommap.git#commit=9a03a7af9efe6e053dfb841705d3a51cb66c25a9
 	source = monado::git+https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git#commit=646158779e4708332a5a206beeabe16f0954c07e
 	source = basalt::git+https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git#commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
 	source = envision::git+file:///home/fcrubv-isolate/build/p3c-arch/src/envision#commit=cf7d80cf46b09e3b24c5bdf8225cdd40cf91e29a

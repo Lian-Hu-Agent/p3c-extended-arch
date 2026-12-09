@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=4d7287c0b32daf5f8f9543ab7051c4c4c1bf9db5
+_p3c_commit=9a03a7af9efe6e053dfb841705d3a51cb66c25a9
 _monado_commit=646158779e4708332a5a206beeabe16f0954c07e
 _basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
 _envision_commit=cf7d80cf46b09e3b24c5bdf8225cdd40cf91e29a
@@ -92,7 +92,7 @@ _basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
 _envision_url=file:///home/fcrubv-isolate/build/p3c-arch/src/envision
 
 source=(
-  "p3cExtended::git+file:///home/fcrubv-isolate/.openclaw/workspace/p3cExtended#commit=${_p3c_commit}"
+  "p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-roommap.git#commit=${_p3c_commit}"
   "monado::git+${_monado_url}#commit=${_monado_commit}"
   "basalt::git+${_basalt_url}#commit=${_basalt_commit}"
   "envision::git+${_envision_url}#commit=${_envision_commit}"
@@ -169,6 +169,14 @@ build() {
     echo 'error: the built monado-service does not contain the p3cExtended patches' >&2
     return 1
   }
+  grep -aq 'CONSTELLATION_P3P_CACHE' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the opt-in shared-P3P cache' >&2
+    return 1
+  }
+  grep -aq 'CONSTELLATION_SLOW_PROFILE' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the opt-in slow-path profiler' >&2
+    return 1
+  }
   grep -aq 'CONSTELLATION_DEAD_RECKON_DAMP_S' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the 0109 damped dead-reckon patch' >&2
     return 1
@@ -227,6 +235,8 @@ package() {
   install -Dm755 build-tools/* "$pkgdir/usr/bin/"
   install -Dm755 p3cExtended/roommap/target/release/p3c-roommap "$pkgdir/usr/bin/p3c-roommap"
   install -Dm755 p3cExtended/scripts/p3c-ir-event-capture "$pkgdir/usr/bin/p3c-ir-event-capture"
+  install -Dm755 p3cExtended/scripts/p3c-capture-ab "$pkgdir/usr/bin/p3c-capture-ab"
+  install -Dm755 p3cExtended/tools/tracking-metrics.py "$pkgdir/usr/bin/p3c-tracking-metrics"
 
   # Eye-tracking calibration helper: it defaults to ~/.local, which is wrong for
   # a system install.
