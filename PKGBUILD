@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=108
+pkgrel=109
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -97,8 +97,10 @@ source=(
   "basalt::git+${_basalt_url}#commit=${_basalt_commit}"
   "envision::git+${_envision_url}#commit=${_envision_commit}"
   "pimax-configs::git+https://gitlab.com/notfranko/pimax-configs.git#commit=${_configs_commit}"
+  "0005-hmd-clock-stall-recovery.patch"
 )
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
+            '78040fc3ccc3a08df21335f4b5cff0bdf3b9c7dbb393652ba8b80143837af3dd')
 
 prepare() {
   cd "$srcdir"
@@ -119,6 +121,12 @@ prepare() {
       }
     done
   fi
+
+  # HMD clock recovery is carried by this package until the p3cExtended pin includes it.
+  git -C monado apply --whitespace=nowarn "$srcdir/0005-hmd-clock-stall-recovery.patch" || {
+    echo 'error: failed to apply the HMD clock-stall recovery patch' >&2
+    return 1
+  }
 
   # Same idea for Envision, which is where the GUI's own option editors live.
   local -a epatches=("$srcdir"/p3cExtended/patches/local/envision/*.patch)
@@ -167,6 +175,10 @@ build() {
   # Guard against a build that silently dropped the patch series.
   grep -aq 'PIMAX_ANCHOR' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the p3cExtended patches' >&2
+    return 1
+  }
+  grep -aq 'HMD reports stalled on the host' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the HMD clock-stall recovery patch' >&2
     return 1
   }
   grep -aq 'CONSTELLATION_P3P_CACHE' build-monado/src/xrt/targets/service/monado-service || {

@@ -16,7 +16,9 @@ Pimax pages.
 
 The PKGBUILD records exact component revisions and applies the `patches/`
 series from the pinned p3cExtended revision, so the result matches what
-`scripts/install.sh --system` produces, but managed by pacman.
+`scripts/install.sh --system` produces, but managed by pacman. Package release
+109 also carries `0005-hmd-clock-stall-recovery.patch`, which restores HMD
+tracking after host stalls without accumulating device-to-host clock offset.
 
 All source revisions are pinned by full commit. `makepkg` only fetches
 advertised refs, so if a pin has disappeared from its remote, use a local

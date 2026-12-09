@@ -1,7 +1,7 @@
 pkgbase = p3c-extended
 	pkgdesc = Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision
 	pkgver = 2026.12.03
-	pkgrel = 108
+	pkgrel = 109
 	url = https://github.com/DByte308/p3cExtended
 	install = p3c-extended.install
 	arch = x86_64
@@ -65,10 +65,12 @@ pkgbase = p3c-extended
 	source = basalt::git+https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git#commit=8876831ff7fd76ada3cf0b167e722899f5943444
 	source = envision::git+file:///home/fcrubv-isolate/build/p3c-arch/src/envision#commit=1783c7cc3f3972a78273e26041546eb3996831c1
 	source = pimax-configs::git+https://gitlab.com/notfranko/pimax-configs.git#commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
+	source = 0005-hmd-clock-stall-recovery.patch
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
+	sha256sums = 78040fc3ccc3a08df21335f4b5cff0bdf3b9c7dbb393652ba8b80143837af3dd
 
 pkgname = p3c-extended
