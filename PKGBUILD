@@ -82,10 +82,10 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=fcff85ebe55c5e1d974968d77440b00e5308a07c
-_monado_commit=646158779e4708332a5a206beeabe16f0954c07e
-_basalt_commit=709631d77483dc402de5e7bc77f1b8dfed24c6d2
-_envision_commit=17f6b7d95fd26d1e22aca6fe24d43d2b6858c213
+_p3c_commit=ba9ebe2f74ed51d58c66a1a99dcc2d0cfc5fd87a
+_monado_commit=827b103c24f82f45528493396d9b4b3606c4de14
+_basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
+_envision_commit=1783c7cc3f3972a78273e26041546eb3996831c1
 _configs_commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 _monado_url=file:///home/fcrubv-isolate/build/p3c-arch/src/monado
 _basalt_url=https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git
