@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=109
+pkgrel=110
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=ba9ebe2f74ed51d58c66a1a99dcc2d0cfc5fd87a
+_p3c_commit=1446b1bac502b0c88064cf2cfcab02d3b007128c
 _monado_commit=827b103c24f82f45528493396d9b4b3606c4de14
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=1783c7cc3f3972a78273e26041546eb3996831c1
@@ -97,10 +97,8 @@ source=(
   "basalt::git+${_basalt_url}#commit=${_basalt_commit}"
   "envision::git+${_envision_url}#commit=${_envision_commit}"
   "pimax-configs::git+https://gitlab.com/notfranko/pimax-configs.git#commit=${_configs_commit}"
-  "0005-hmd-clock-stall-recovery.patch"
 )
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
-            '78040fc3ccc3a08df21335f4b5cff0bdf3b9c7dbb393652ba8b80143837af3dd')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 prepare() {
   cd "$srcdir"
@@ -121,12 +119,6 @@ prepare() {
       }
     done
   fi
-
-  # HMD clock recovery is carried by this package until the p3cExtended pin includes it.
-  git -C monado apply --whitespace=nowarn "$srcdir/0005-hmd-clock-stall-recovery.patch" || {
-    echo 'error: failed to apply the HMD clock-stall recovery patch' >&2
-    return 1
-  }
 
   # Same idea for Envision, which is where the GUI's own option editors live.
   local -a epatches=("$srcdir"/p3cExtended/patches/local/envision/*.patch)
@@ -183,6 +175,18 @@ build() {
   }
   grep -aq 'CONSTELLATION_P3P_CACHE' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the opt-in shared-P3P cache' >&2
+    return 1
+  }
+  grep -aq 'CONSTELLATION_TEMPORAL_HYPOTHESES' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain fast-motion recovery (0005)' >&2
+    return 1
+  }
+  grep -aq 'CONSTELLATION_MULTICAM_JOINT' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain multi-view recovery (0007)' >&2
+    return 1
+  }
+  grep -aq 'CONSTELLATION_MULTICAM_JOINT_SPARSE' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain sparse multi-view recovery (0008)' >&2
     return 1
   }
   grep -aq 'CONSTELLATION_SLOW_PROFILE' build-monado/src/xrt/targets/service/monado-service || {

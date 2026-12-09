@@ -2,7 +2,7 @@
 
 > **This branch (`roommap`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `fcff85e` (branch `main`, startup-recovery update), which includes `p3c-roommap`, the Monado
+> `1446b1b` (branch `main`, fast-motion and multi-view recovery), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -17,8 +17,10 @@ Pimax pages.
 The PKGBUILD records exact component revisions and applies the `patches/`
 series from the pinned p3cExtended revision, so the result matches what
 `scripts/install.sh --system` produces, but managed by pacman. Package release
-109 also carries `0005-hmd-clock-stall-recovery.patch`, which restores HMD
-tracking after host stalls without accumulating device-to-host clock offset.
+110 includes the replay-validated fast-motion recovery (0005), same-exposure
+multi-view recovery (0007), sparse multi-view recovery (0008), and HMD host-stall
+clock recovery (0006). All are supplied by the pinned source revision; no
+package-local tracking patch is applied on top.
 
 All source revisions are pinned by full commit. `makepkg` only fetches
 advertised refs, so if a pin has disappeared from its remote, use a local
