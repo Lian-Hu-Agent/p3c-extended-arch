@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `c8e7dc0` (branch `main`, fast-motion and multi-view recovery), which includes `p3c-roommap`, the Monado
+> `da06f5d` (branch `main`, audited tracking recovery and Envision lab), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -14,15 +14,13 @@
 driver, Basalt SLAM, the OpenXR test/calibration tools and Envision with the
 Pimax pages.
 
-The PKGBUILD records exact component revisions and applies the `patches/`
+The PKGBUILD records exact component revisions and applies the `patches/local/`
 series from the pinned p3cExtended revision, so the result matches what
 `scripts/install.sh --system` produces, but managed by pacman. Package release
-112 includes the replay-validated fast-motion recovery (0005), same-exposure
-multi-view recovery (0007), sparse multi-view recovery (0008), HMD host-stall
-clock recovery (0006), and the complete downstream Envision patch series:
-tracking lab, environment audit, Simplified Chinese translation, raw-peak
-threshold and P3P cache controls. The pinned p3cExtended revision supplies all
-of these patches.
+117 includes the complete Monado 0001–0011 and Envision 0001–0007 series:
+confirmed-pose fusion handoff, HMD host-stall recovery, calibrated controller
+IMU, fast-motion/multi-view recovery, profile-aware lab defaults, and effective
+environment-priority fixes. The pinned p3cExtended revision supplies all patches.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
