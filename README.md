@@ -1,6 +1,6 @@
 # p3c-extended (Arch PKGBUILD) — room map branch
 
-> **This branch (`roommap`) adds the room map / relocalization work.** It builds
+> **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
 > `c8e7dc0` (branch `main`, fast-motion and multi-view recovery), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
@@ -34,7 +34,7 @@ mirror is needed.
 ## Build and install
 
 ```bash
-git clone -b roommap https://github.com/Lian-Hu-Agent/p3c-extended-arch.git
+git clone -b FL https://github.com/Lian-Hu-Agent/p3c-extended-arch.git
 cd p3c-extended-arch
 makepkg -si
 ```
