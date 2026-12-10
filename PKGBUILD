@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=113
+pkgrel=114
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -102,6 +102,14 @@ sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 prepare() {
   cd "$srcdir"
+
+  # Reused makepkg worktrees retain untracked files after their tracked files
+  # are reset. Remove leftovers from earlier patch runs so patches that add
+  # files can be applied again, and also reset direct prepare() invocations.
+  git -C monado reset --hard --quiet
+  git -C monado clean -fd
+  git -C envision reset --hard --quiet
+  git -C envision clean -fd
 
   # Basalt vendors Eigen, Sophus and friends as submodules; nothing else here has any.
   git -C basalt submodule sync --quiet --recursive
