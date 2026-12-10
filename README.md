@@ -2,7 +2,7 @@
 
 > **This branch (`roommap`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `1e45e22` (branch `main`, fast-motion and multi-view recovery), which includes `p3c-roommap`, the Monado
+> `c8e7dc0` (branch `main`, fast-motion and multi-view recovery), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -17,16 +17,19 @@ Pimax pages.
 The PKGBUILD records exact component revisions and applies the `patches/`
 series from the pinned p3cExtended revision, so the result matches what
 `scripts/install.sh --system` produces, but managed by pacman. Package release
-111 includes the replay-validated fast-motion recovery (0005), same-exposure
+112 includes the replay-validated fast-motion recovery (0005), same-exposure
 multi-view recovery (0007), sparse multi-view recovery (0008), HMD host-stall
-clock recovery (0006), and three Envision UI fixes. The pinned p3cExtended
-revision supplies all of these patches.
+clock recovery (0006), and the complete downstream Envision patch series:
+tracking lab, environment audit, Simplified Chinese translation, raw-peak
+threshold and P3P cache controls. The pinned p3cExtended revision supplies all
+of these patches.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
-its remote. Envision uses public base `469cce0`; `prepare()` applies the UI
-patches from the pinned p3cExtended checkout. No machine-specific source path
-or pre-existing mirror is needed.
+its remote. Envision uses upstream base `11a288c` from DByte308; `prepare()`
+applies the complete downstream series from the pinned p3cExtended checkout.
+No additional Envision fork, machine-specific source path or pre-existing
+mirror is needed.
 
 ## Build and install
 
