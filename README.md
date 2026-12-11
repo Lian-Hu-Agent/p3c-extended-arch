@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `da06f5d` (branch `main`, audited tracking recovery and Envision lab), which includes `p3c-roommap`, the Monado
+> `5e1ae74` (branch `main`, controller tracking exhaustion audit and reset-pose hold), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -20,7 +20,10 @@ series from the pinned p3cExtended revision, so the result matches what
 117 includes the complete Monado 0001–0011 and Envision 0001–0007 series:
 confirmed-pose fusion handoff, HMD host-stall recovery, calibrated controller
 IMU, fast-motion/multi-view recovery, profile-aware lab defaults, and effective
-environment-priority fixes. The pinned p3cExtended revision supplies all patches.
+environment-priority fixes. Release 118 pins the controller optimization
+exhaustion audit and adds Monado 0012, holding the last valid controller pose
+for at most 250 ms across an empty fusion-reset output interval while clearing
+tracked/velocity flags. The pinned p3cExtended revision supplies all patches.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
