@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `a1f5591` (branch `main`, six-blob rescue and adaptive-coast tuning), which includes `p3c-roommap`, the Monado
+> `bf9ffed` (branch `main`, multiview/prior-gate/gap-ambiguity tuning and exhaustive coast validation), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -28,7 +28,11 @@ rescue post-association minimum from four to five matched blobs after full-chain
 replay reduced long-session right-hand gap time and IMU-inconsistent candidates.
 Release 120 adds Monado 0014: six final rescue blobs, 75% Pimax gyro noise
 densities, and speed-selected coast damping with static/dynamic occlusion replay.
-The pinned p3cExtended revision supplies all patches.
+Release 121 adds Monado 0015–0017 for multiview coverage, 40°/40 cm prior-gate
+thresholds and gap-lock ambiguity 5. It also records the six-axis 729-cell coast
+search and 189 seven-scene candidate replays, which found no dynamically safe
+improvement and retained the 0014 coast defaults. The pinned p3cExtended revision
+supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
