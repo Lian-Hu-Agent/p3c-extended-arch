@@ -7,14 +7,9 @@ driver, Basalt SLAM, the OpenXR test/calibration tools and Envision with the
 Pimax pages.
 
 The PKGBUILD builds the exact revisions pinned in the upstream
-`sources.lock` (Monado `pimax-p3c-monado-rust`, Basalt `pose-covariance`,
-Envision `main`) and applies the `patches/` series from the same commit, so the
-result matches what `scripts/install.sh --system` produces, but managed by
-pacman.
-
-Monado is fetched as a GitLab archive (with a fixed sha256) rather than with a
-git source: the pinned commit is still served by hash but is no longer on any
-branch, and `makepkg`'s mirror clone only fetches refs.
+`sources.lock` (Monado `pimax-linux`, Basalt `pimax`, Envision `pimax`). The
+component forks already include the p3cExtended changes, so the result matches
+what `scripts/install.sh --system` produces, but managed by pacman.
 
 ## Build and install
 
@@ -63,7 +58,7 @@ p3c-extended-setup --runtime
 |---|---|
 | `/usr/bin/monado-service`, `/usr/lib/libopenxr_monado.so`, `/usr/lib/libmonado.so` | Monado runtime (system install, so Envision's System profile works) |
 | `/usr/lib/libbasalt.so` | Basalt VIO (`VIT_SYSTEM_LIBRARY_PATH`) |
-| `/usr/bin/xr*`, `pimax-gaze`, `pimax-et-calibrate` | OpenXR tools, live gaze, eye-tracking calibration |
+| `/usr/bin/xr*`, `p3c-roommap`, `pimax-gaze`, `pimax-et-calibrate` | OpenXR tools, passthrough, room mapping, live gaze and eye-tracking calibration |
 | `/usr/share/steamvr-monado` | SteamVR driver |
 | `/opt/envision-pimax`, `/usr/bin/envision-pimax` | Envision with the Pimax pages |
 | `/usr/share/p3c-extended` | headset configs copied by `p3c-extended-setup` |

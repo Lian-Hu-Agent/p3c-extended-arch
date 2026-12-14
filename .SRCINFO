@@ -1,6 +1,6 @@
 pkgbase = p3c-extended
 	pkgdesc = Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision
-	pkgver = 2026.12.02
+	pkgver = 2026.12.09
 	pkgrel = 1
 	url = https://github.com/DByte308/p3cExtended
 	install = p3c-extended.install
@@ -8,6 +8,8 @@ pkgbase = p3c-extended
 	license = BSL-1.0
 	license = BSD-3-Clause
 	license = AGPL-3.0-or-later
+	license = MIT
+	license = Apache-2.0
 	makedepends = git
 	makedepends = cmake
 	makedepends = ninja
@@ -19,6 +21,7 @@ pkgbase = p3c-extended
 	makedepends = pkgconf
 	makedepends = corrosion
 	makedepends = meson
+	makedepends = gettext
 	makedepends = vulkan-headers
 	depends = bash
 	depends = python
@@ -59,13 +62,13 @@ pkgbase = p3c-extended
 	conflicts = monado-git
 	conflicts = basalt-monado-git
 	options = !lto
-	source = p3cExtended::git+https://github.com/DByte308/p3cExtended.git#commit=fb156c01b9f7c9aaff7425bfd6add0103577140e
-	source = monado-ae0895d415e3355087729146770bf78322db0e33.tar.gz::https://gitlab.freedesktop.org/ultradev/monado/-/archive/ae0895d415e3355087729146770bf78322db0e33/monado-ae0895d4.tar.gz
-	source = basalt::git+https://gitlab.freedesktop.org/ultradev/basalt.git#commit=456836260ab019a1f67c4ec0d0eeb664c957d40f
-	source = envision::git+https://gitlab.com/gabmus/envision.git#commit=7575ca31666c194289d4a3a62291be4450e51d66
+	source = p3cExtended::git+https://github.com/DByte308/p3cExtended.git#commit=b811e6226f700ff17c8cc18daa5694d7d52d86db
+	source = monado::git+https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git#commit=827b103c24f82f45528493396d9b4b3606c4de14
+	source = basalt::git+https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git#commit=8876831ff7fd76ada3cf0b167e722899f5943444
+	source = envision::git+https://gitlab.com/DByte308/envision-p-3-c-extended.git#commit=11a288c429d7086350f93014cb15e5f4deb523f7
 	source = pimax-configs::git+https://gitlab.com/notfranko/pimax-configs.git#commit=0a0fdccc0cd69821dddf7d4a3e8fcc942e45328c
 	sha256sums = SKIP
-	sha256sums = 4868de8be8979aceae14683929989f5ea960b939617709202047a3bccce24846
+	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
